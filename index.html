@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salirse del camino: Reescribiendo a Caperucita</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="book-shell">
+    <header class="topbar" aria-label="Navegación del recorrido">
+      <div class="topbar-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-title">Salirse del camino</span>
+      </div>
+      <div class="topbar-meta">
+        <span id="chapter-indicator" class="chapter-pill">Portada</span>
+        <button id="btn-home" class="btn-ghost" type="button" hidden>
+          Volver al inicio
+        </button>
+        <button
+          id="btn-teacher-mode"
+          class="btn-teacher"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="teacher-modal"
+          aria-expanded="false"
+        >
+          <svg class="btn-teacher-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 5.2C5.4 4.5 7.7 4.7 10 6C12.3 4.7 14.6 4.5 16.5 5.2V15C14.6 14.3 12.3 14.5 10 15.8C7.7 14.5 5.4 14.3 3.5 15V5.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M10 6V15.8" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+          <span>Modo Docente</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <!-- PANTALLA 1: PORTADA -->
+      <section id="screen-cover" class="screen screen--active" aria-labelledby="cover-title">
+        <div class="cover-card">
+          <div class="cover-visual">
+            <figure class="illustration-frame illustration-frame--cover">
+              <svg
+                class="scene-svg"
+                viewBox="0 0 640 420"
+                role="img"
+                aria-labelledby="cover-svg-title cover-svg-desc"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <title id="cover-svg-title">Ilustración de portada: Caperucita frente al bosque</title>
+                <desc id="cover-svg-desc">Caperucita con capa roja parada al borde de un sendero recto que entra en un bosque verde profundo iluminado por rayos cálidos.</desc>
+                <defs>
+                  <linearGradient id="cover-sky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#F6EFE3" />
+                    <stop offset="55%" stop-color="#E7EFE8" />
+                    <stop offset="100%" stop-color="#D2E2D7" />
+                  </linearGradient>
+                  <linearGradient id="cover-sunray" x1="0.5" y1="0" x2="0.5" y2="1">
+                    <stop offset="0%" stop-color="#FFF9EB" stop-opacity="0.72" />
+                    <stop offset="100%" stop-color="#FFF9EB" stop-opacity="0" />
+                  </linearGradient>
+                  <linearGradient id="cover-path" x1="0.5" y1="0" x2="0.5" y2="1">
+                    <stop offset="0%" stop-color="#EFE4CF" />
+                    <stop offset="100%" stop-color="#D8C3A0" />
+                  </linearGradient>
+                  <linearGradient id="cover-cape" x1="0.2" y1="0" x2="0.8" y2="1">
+                    <stop offset="0%" stop-color="#DC2626" />
+                    <stop offset="60%" stop-color="#B91C1C" />
+                    <stop offset="100%" stop-color="#881313" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Fondo cielo y luz -->
+                <rect width="640" height="420" fill="url(#cover-sky)" />
+                <circle cx="320" cy="118" r="64" fill="#FDF6E3" opacity="0.9" />
+                <polygon points="270,0 370,0 445,420 195,420" fill="url(#cover-sunray)" />
+
+                <!-- Capa de bosque lejano -->
+                <g fill="#7FA18C" opacity="0.55">
+                  <path d="M0 295 Q80 250 165 278 T340 272 T520 282 T640 264 L640 420 L0 420 Z" />
+                  <polygon points="75,280 105,165 135,280" />
+                  <polygon points="155,282 188,150 222,282" />
+                  <polygon points="415,282 448,148 482,282" />
+                  <polygon points="500,280 532,168 564,280" />
+                </g>
+
+                <!-- Capa de árboles medios -->
+                <g fill="#2D6A4F">
+                  <rect x="42" y="130" width="14" height="220" rx="4" />
+                  <circle cx="49" cy="130" r="56" />
+                  <circle cx="96" cy="158" r="46" />
+
+                  <rect x="132" y="155" width="12" height="190" rx="4" />
+                  <polygon points="88,260 138,96 188,260" />
+                  <polygon points="100,210 138,76 176,210" />
+
+                  <rect x="492" y="148" width="12" height="195" rx="4" />
+                  <polygon points="448,262 498,94 548,262" />
+                  <polygon points="460,208 498,72 536,208" />
+
+                  <rect x="578" y="128" width="15" height="220" rx="4" />
+                  <circle cx="586" cy="134" r="58" />
+                  <circle cx="536" cy="166" r="44" />
+                </g>
+
+                <!-- Suelo del bosque -->
+                <path d="M0 302 Q165 288 320 294 T640 300 L640 420 L0 420 Z" fill="#234E3B" />
+
+                <!-- Sendero recto central -->
+                <polygon points="295,292 345,292 438,420 202,420" fill="url(#cover-path)" />
+                <line x1="295" y1="292" x2="202" y2="420" stroke="#A68A64" stroke-width="2" stroke-dasharray="6 7" opacity="0.7" />
+                <line x1="345" y1="292" x2="438" y2="420" stroke="#A68A64" stroke-width="2" stroke-dasharray="6 7" opacity="0.7" />
+
+                <!-- Huella sutil que se desvía hacia la vegetación -->
+                <path d="M362 355 Q428 345 486 318" fill="none" stroke="#E9D8BE" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 11" opacity="0.78" />
+
+                <!-- Troncos y follaje en primer plano (#1B4332) -->
+                <g fill="#1B4332">
+                  <path d="M-8 0 L52 0 L38 420 L-8 420 Z" />
+                  <path d="M30 84 Q102 60 156 128 Q94 148 28 118 Z" />
+                  <path d="M24 22 Q115 -10 182 48 Q112 78 24 58 Z" />
+
+                  <path d="M588 0 L648 0 L648 420 L602 420 Z" />
+                  <path d="M610 90 Q536 62 482 132 Q548 152 612 120 Z" />
+                  <path d="M614 26 Q526 -12 458 50 Q528 80 614 60 Z" />
+
+                  <!-- Helechos y arbustos -->
+                  <path d="M0 370 Q46 316 112 362 Q150 326 198 386 L198 420 L0 420 Z" />
+                  <path d="M446 382 Q494 328 544 358 Q592 314 640 364 L640 420 L446 420 Z" />
+                </g>
+
+                <!-- Flores silvestres y partículas de luz -->
+                <g fill="#FAF6F0" opacity="0.9">
+                  <circle cx="118" cy="368" r="3.5" />
+                  <circle cx="142" cy="382" r="2.8" />
+                  <circle cx="496" cy="364" r="3.5" />
+                  <circle cx="524" cy="378" r="3" />
+                  <circle cx="552" cy="356" r="2.5" />
+                </g>
+                <g fill="#EAB308" opacity="0.72">
+                  <circle cx="242" cy="212" r="2.6" />
+                  <circle cx="386" cy="186" r="2.2" />
+                  <circle cx="424" cy="244" r="3" />
+                  <circle cx="212" cy="256" r="2" />
+                </g>
+
+                <!-- Figura de Caperucita (espaldas, mirando el umbral del bosque) -->
+                <g transform="translate(314, 246)">
+                  <!-- Sombra -->
+                  <ellipse cx="6" cy="116" rx="26" ry="7" fill="#1B4332" opacity="0.28" />
+                  <!-- Botas -->
+                  <path d="M-7 96 L-7 112 Q-7 116 -1 116 L2 116 L2 96 Z" fill="#2A2420" />
+                  <path d="M10 96 L10 112 Q10 116 16 116 L19 116 L19 96 Z" fill="#2A2420" />
+                  <!-- Canasta discreta -->
+                  <g transform="translate(22, 72)">
+                    <path d="M-8 6 L8 6 L6 18 L-6 18 Z" fill="#B5834B" stroke="#7C5329" stroke-width="1.5" />
+                    <path d="M-6 6 Q0 -5 6 6" fill="none" stroke="#7C5329" stroke-width="2" />
+                  </g>
+                  <!-- Capa roja -->
+                  <path d="M6 26 C-14 34 -24 72 -24 98 Q6 108 34 98 C32 70 24 34 6 26 Z" fill="url(#cover-cape)" />
+                  <path d="M6 34 C-2 56 -5 78 -4 101" fill="none" stroke="#991B1B" stroke-width="2.5" opacity="0.6" />
+                  <path d="M9 36 C16 58 19 80 18 100" fill="none" stroke="#EF4444" stroke-width="1.8" opacity="0.35" />
+                  <!-- Capucha -->
+                  <path d="M-12 22 C-14 2 24 2 22 22 C21 31 14 35 6 35 C-4 35 -11 31 -12 22 Z" fill="#B91C1C" />
+                  <path d="M-8 23 C-7 10 18 10 17 23" fill="none" stroke="#7F1D1D" stroke-width="1.5" opacity="0.55" />
+                  <!-- Cinta de la capa -->
+                  <path d="M1 34 L-4 45 M9 34 L14 45" stroke="#7F1D1D" stroke-width="2" stroke-linecap="round" />
+                </g>
+
+                <!-- Marco interior sutil estilo edición ilustrada -->
+                <rect x="10" y="10" width="620" height="400" rx="12" fill="none" stroke="#FAF6F0" stroke-width="2" opacity="0.7" />
+              </svg>
+            </figure>
+          </div>
+
+          <div class="cover-content">
+            <p class="eyebrow">Lengua y Literatura · Filosofía</p>
+            <h1 id="cover-title" class="book-title">
+              Salirse del camino:
+              <span class="book-title-sub">Reescribiendo a Caperucita</span>
+            </h1>
+
+            <blockquote class="trigger-question">
+              <span class="quote-label">Pregunta disparadora</span>
+              <p>«¿Por qué el bosque es peligroso solo para Caperucita?»</p>
+            </blockquote>
+
+            <p class="cover-lead">
+              Un recorrido narrativo para desarmar los mandatos del cuento tradicional y pensar qué pasa cuando alguien decide cambiar el rumbo.
+            </p>
+
+            <div class="cover-actions">
+              <button id="btn-start" class="btn btn-primary btn-lg" type="button">
+                <span>Comenzar</span>
+                <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4.5 10H15.5M15.5 10L10.75 5.25M15.5 10L10.75 14.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANTALLA 2: PRÓLOGO — EL CAMINO DEL MANDATO -->
+      <section id="screen-prologue" class="screen" aria-labelledby="prologue-title" hidden>
+        <div class="prologue-spread">
+          <div class="prologue-visual">
+            <figure class="illustration-frame illustration-frame--prologue">
+              <svg
+                id="prologue-svg"
+                class="scene-svg prologue-svg"
+                viewBox="0 0 560 440"
+                role="img"
+                aria-labelledby="prologue-svg-title prologue-svg-desc"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <title id="prologue-svg-title">El camino del mandato</title>
+                <desc id="prologue-svg-desc">Un sendero recto delimitado por carteles atraviesa un bosque verde espeso. A la derecha se insinúa la vegetación libre del bosque.</desc>
+                <defs>
+                  <linearGradient id="prol-sky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#F7F1E5" />
+                    <stop offset="60%" stop-color="#E4EFE7" />
+                    <stop offset="100%" stop-color="#CBE0D2" />
+                  </linearGradient>
+                  <linearGradient id="prol-road" x1="0.5" y1="0" x2="0.5" y2="1">
+                    <stop offset="0%" stop-color="#F2E8D5" />
+                    <stop offset="100%" stop-color="#D6BF99" />
+                  </linearGradient>
+                  <linearGradient id="prol-wild-glow" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#D8F3DC" stop-opacity="0.5" />
+                    <stop offset="100%" stop-color="#1B4332" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Cielo -->
+                <rect width="560" height="440" fill="url(#prol-sky)" />
+
+                <!-- Horizonte luminoso al final del camino recto -->
+                <ellipse cx="280" cy="184" rx="88" ry="48" fill="#FFFDF5" opacity="0.82" />
+
+                <!-- Siluetas de árboles de fondo -->
+                <g fill="#7EA08B" opacity="0.6">
+                  <polygon points="168,246 196,116 224,246" />
+                  <polygon points="205,244 232,126 260,244" />
+                  <polygon points="302,244 330,124 358,244" />
+                  <polygon points="340,246 370,114 400,246" />
+                </g>
+
+                <!-- Arboleda media simétrica que enmarca el sendero recto -->
+                <g fill="#2D6A4F">
+                  <rect x="64" y="90" width="16" height="240" rx="5" />
+                  <circle cx="72" cy="96" r="64" />
+                  <rect x="148" y="128" width="13" height="190" rx="4" />
+                  <polygon points="104,264 154,84 204,264" />
+
+                  <rect x="398" y="128" width="13" height="190" rx="4" />
+                  <polygon points="354,264 404,84 454,264" />
+                  <rect x="476" y="88" width="16" height="245" rx="5" />
+                  <circle cx="484" cy="98" r="66" />
+                </g>
+
+                <!-- Suelo del bosque -->
+                <rect x="0" y="236" width="560" height="204" fill="#234E3B" />
+
+                <!-- Destello sutil del bosque lateral (zona de desvío) -->
+                <ellipse class="wild-aura" cx="458" cy="336" rx="84" ry="52" fill="url(#prol-wild-glow)" />
+
+                <!-- Sendero estrictamente recto -->
+                <polygon points="258,236 302,236 376,440 184,440" fill="url(#prol-road)" />
+
+                <!-- Bordes rígidos del sendero -->
+                <line x1="258" y1="236" x2="184" y2="440" stroke="#8C6D46" stroke-width="3" />
+                <line x1="302" y1="236" x2="376" y2="440" stroke="#8C6D46" stroke-width="3" />
+                <line x1="280" y1="244" x2="280" y2="432" stroke="#C5AD87" stroke-width="2" stroke-dasharray="8 10" opacity="0.7" />
+
+                <!-- Postes disciplinarios al costado del sendero -->
+                <g class="mandate-posts">
+                  <rect x="218" y="294" width="6" height="36" rx="2" fill="#5C4430" />
+                  <rect x="197" y="297" width="48" height="16" rx="3" fill="#FAF6F0" stroke="#B91C1C" stroke-width="1.8" />
+                  <line x1="205" y1="305" x2="237" y2="305" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" />
+
+                  <rect x="342" y="294" width="6" height="36" rx="2" fill="#5C4430" />
+                  <rect x="321" y="297" width="48" height="16" rx="3" fill="#FAF6F0" stroke="#B91C1C" stroke-width="1.8" />
+                  <path d="M337 301 L353 309 M353 301 L337 309" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" />
+                </g>
+
+                <!-- Atajo sutil hacia el bosque libre (derecha) -->
+                <path class="wild-trail" d="M342 356 Q408 352 468 326" fill="none" stroke="#E9DEC9" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 10" />
+
+                <!-- Primer plano de árboles y follaje -->
+                <g fill="#1B4332">
+                  <path d="M0 0 L42 0 L30 440 L0 440 Z" />
+                  <path d="M518 0 L560 0 L560 440 L530 440 Z" />
+                  <path d="M0 368 Q56 324 120 366 Q146 346 178 394 L178 440 L0 440 Z" />
+                  <path d="M386 392 Q430 338 484 366 Q522 326 560 366 L560 440 L386 440 Z" />
+                </g>
+
+                <!-- Botánica / flores en el bosque lateral -->
+                <g fill="#FAF6F0">
+                  <circle cx="434" cy="364" r="3.5" />
+                  <circle cx="464" cy="348" r="3" />
+                  <circle cx="496" cy="368" r="3.8" />
+                  <circle cx="96" cy="366" r="3" />
+                  <circle cx="122" cy="384" r="2.5" />
+                </g>
+
+                <!-- Barrera visual de alerta (se ilumina al intentar desviarse) -->
+                <g class="surveillance-barrier" aria-hidden="true">
+                  <line x1="354" y1="248" x2="404" y2="432" stroke="#B91C1C" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="round" />
+                  <circle cx="380" cy="336" r="26" fill="#B91C1C" opacity="0.16" />
+                </g>
+
+                <!-- Caperucita (se desplaza sutilmente según la acción del jugador) -->
+                <g id="prologue-red" class="prologue-red" transform="translate(280, 310)">
+                  <ellipse cx="0" cy="76" rx="22" ry="6" fill="#1B4332" opacity="0.28" />
+                  <rect x="-8" y="60" width="6" height="14" rx="2" fill="#2A2420" />
+                  <rect x="3" y="60" width="6" height="14" rx="2" fill="#2A2420" />
+                  <path d="M0 10 C-17 16 -24 44 -23 64 Q0 72 23 64 C24 44 17 16 0 10 Z" fill="#B91C1C" />
+                  <path d="M-2 16 C-7 34 -9 50 -8 66" fill="none" stroke="#7F1D1D" stroke-width="2" opacity="0.55" />
+                  <path d="M-11 8 C-12 -8 12 -8 11 8 C10 15 6 18 0 18 C-6 18 -10 15 -11 8 Z" fill="#B91C1C" />
+                </g>
+
+                <rect x="10" y="10" width="540" height="420" rx="12" fill="none" stroke="#FAF6F0" stroke-width="2" opacity="0.72" />
+              </svg>
+            </figure>
+            <p id="scene-caption" class="scene-caption">
+              Sendero trazado: recto, visible y bajo control.
+            </p>
+          </div>
+
+          <div class="prologue-panel">
+            <div class="chapter-header">
+              <p class="eyebrow">Prólogo</p>
+              <h2 id="prologue-title" class="section-title">El camino del mandato</h2>
+            </div>
+
+            <div class="narrative-copy">
+              <p>
+                «No te apartes del sendero», le advirtieron antes de cruzar la puerta. El camino está trazado con regla: recto, previsible y fácil de vigilar.
+              </p>
+              <p>
+                A pocos pasos, entre los árboles, el bosque respira con otras reglas. <strong>¿Qué decidís hacer?</strong>
+              </p>
+            </div>
+
+            <!-- Alerta de mandato disciplinario -->
+            <div
+              id="mandate-alert"
+              class="mandate-alert"
+              role="alert"
+              aria-live="assertive"
+              hidden
+            >
+              <div class="mandate-alert-head">
+                <svg class="alert-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 3.2L17.4 16.2H2.6L10 3.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                  <path d="M10 8V11.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  <circle cx="10" cy="14" r="0.9" fill="currentColor" />
+                </svg>
+                <span id="mandate-alert-tag" class="mandate-alert-tag">Mandato activado</span>
+              </div>
+              <p id="mandate-alert-text" class="mandate-alert-text"></p>
+            </div>
+
+            <!-- Botones de decisión -->
+            <div class="choice-group" role="group" aria-label="Decisiones del prólogo">
+              <button id="btn-obey" class="btn btn-forest" type="button">
+                <span class="btn-label">Seguir el sendero obedientemente</span>
+                <span class="btn-sub">Mantenerse dentro de la línea marcada</span>
+              </button>
+
+              <button id="btn-deviate" class="btn btn-crimson" type="button">
+                <span class="btn-label">Desviarse hacia el bosque</span>
+                <span id="deviate-sub" class="btn-sub">Salirse del recorrido impuesto</span>
+              </button>
+            </div>
+
+            <!-- Reflexión sobre los hermanos Grimm (se muestra al resolver el prólogo) -->
+            <div
+              id="grimm-reflection"
+              class="reflection-card"
+              role="status"
+              aria-live="polite"
+              hidden
+            >
+              <p class="reflection-eyebrow">Nota de lectura · Hermanos Grimm</p>
+              <p id="grimm-reflection-text" class="reflection-text"></p>
+            </div>
+
+            <!-- Continuar hacia el Selector de Rutas -->
+            <div class="prologue-footer">
+              <button id="btn-to-routes" class="btn btn-primary" type="button" disabled>
+                <span>Ir al Selector de Rutas</span>
+                <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4.5 10H15.5M15.5 10L10.75 5.25M15.5 10L10.75 14.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button id="btn-reset-prologue" class="btn-link" type="button" hidden>
+                Probar otra decisión
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANTALLA 3: SELECTOR DE RUTAS -->
+      <section id="screen-routes" class="screen" aria-labelledby="routes-title" hidden>
+        <div class="routes-container">
+          <div class="routes-header">
+            <p class="eyebrow">Reescritura · 3 caminos posibles</p>
+            <h2 id="routes-title" class="section-title">Selector de Rutas</h2>
+            <p class="routes-intro">
+              Elegí una de las tres rutas para reescribir a Caperucita en tres escenas. Tus decisiones y lo que escribas van a quedar guardados para armar tu borrador final.
+            </p>
+          </div>
+
+          <div class="routes-grid" role="group" aria-label="Tres rutas narrativas">
+            <button class="route-card" type="button" data-route="A">
+              <div class="route-card-top">
+                <span class="route-badge">Ruta A · 3 escenas</span>
+                <span class="route-status" data-route-status="A" hidden></span>
+              </div>
+              <svg class="route-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <circle cx="24" cy="24" r="21" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8" />
+                <rect x="13" y="20" width="7" height="15" rx="1" fill="#1B4332" />
+                <rect x="21" y="13" width="8" height="22" rx="1" fill="#2D6A4F" />
+                <rect x="30" y="23" width="6" height="12" rx="1" fill="#1B4332" />
+                <circle cx="25" cy="17" r="1.4" fill="#FAF6F0" />
+                <circle cx="25" cy="22" r="1.4" fill="#FAF6F0" />
+                <circle cx="16.5" cy="24" r="1.2" fill="#FAF6F0" />
+              </svg>
+              <span class="route-title">El bosque de asfalto</span>
+              <span class="route-desc">Caperucita hoy saliendo sola por la ciudad: horarios, advertencias en casa y el «lobo» en el espacio público.</span>
+              <span class="route-cta">Entrar a esta ruta →</span>
+            </button>
+
+            <button class="route-card" type="button" data-route="B">
+              <div class="route-card-top">
+                <span class="route-badge">Ruta B · 3 escenas</span>
+                <span class="route-status" data-route-status="B" hidden></span>
+              </div>
+              <svg class="route-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <circle cx="24" cy="24" r="21" fill="#E9F2EC" stroke="#1B4332" stroke-width="1.8" />
+                <circle cx="24" cy="16" r="5" fill="#B91C1C" />
+                <path d="M15 34C15 26.5 18.8 23 24 23C29.2 23 33 26.5 33 34H15Z" fill="#B91C1C" />
+                <path d="M21 25V29M27 25V29" stroke="#FAF6F0" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <span class="route-title">Caperucito</span>
+              <span class="route-desc">Inversión de género: un adolescente varón frente a los permisos de casa y los mandatos de masculinidad.</span>
+              <span class="route-cta">Entrar a esta ruta →</span>
+            </button>
+
+            <button class="route-card" type="button" data-route="C">
+              <div class="route-card-top">
+                <span class="route-badge">Ruta C · 3 escenas</span>
+                <span class="route-status" data-route-status="C" hidden></span>
+              </div>
+              <svg class="route-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <circle cx="24" cy="24" r="21" fill="#F5EFE6" stroke="#524B42" stroke-width="1.8" />
+                <polygon points="13,24 24,14 35,24" fill="#B91C1C" />
+                <rect x="16" y="24" width="16" height="11" rx="1.5" fill="#1B4332" />
+                <rect x="22" y="27" width="4" height="8" rx="1" fill="#FAF6F0" />
+              </svg>
+              <span class="route-title">Sin cazador</span>
+              <span class="route-desc">Final alternativo del cuento de los Grimm: astucia y cooperación entre Caperucita y la abuela, sin rescate externo.</span>
+              <span class="route-cta">Entrar a esta ruta →</span>
+            </button>
+          </div>
+
+          <div class="routes-footer">
+            <button id="btn-back-prologue" class="btn btn-secondary" type="button">
+              Volver al prólogo
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANTALLA 4: ESCENA DE RUTA (3 ESCENAS POR RUTA) -->
+      <section id="screen-story" class="screen" aria-labelledby="story-scene-title" hidden>
+        <div class="story-card">
+          <!-- Barra de progreso superior -->
+          <div class="story-progress-bar-wrap">
+            <div class="story-progress-meta">
+              <span id="story-route-label" class="story-route-label">Ruta A · El bosque de asfalto</span>
+              <span id="story-progress-text" class="story-progress-text">Escena 1 de 3</span>
+            </div>
+            <div
+              id="story-progressbar"
+              class="progress-track"
+              role="progressbar"
+              aria-label="Progreso de la ruta"
+              aria-valuemin="1"
+              aria-valuemax="3"
+              aria-valuenow="1"
+            >
+              <div id="story-progress-fill" class="progress-fill" style="width: 33.33%"></div>
+            </div>
+          </div>
+
+          <div class="story-spread">
+            <div class="story-visual">
+              <figure id="story-svg-frame" class="illustration-frame illustration-frame--story"></figure>
+              <p id="story-scene-caption" class="scene-caption"></p>
+            </div>
+
+            <div class="story-panel">
+              <div class="chapter-header">
+                <p id="story-scene-kicker" class="eyebrow">Escena 1</p>
+                <h2 id="story-scene-title" class="section-title"></h2>
+              </div>
+
+              <p id="story-fragment" class="story-fragment"></p>
+
+              <!-- Opciones de decisión -->
+              <div class="story-block">
+                <p class="story-block-label">1. Elegí cómo sigue la escena</p>
+                <div
+                  id="story-choices"
+                  class="story-choices"
+                  role="radiogroup"
+                  aria-label="Opciones de decisión de la escena"
+                ></div>
+              </div>
+
+              <!-- Cuadro de escritura breve (opcional, sugerido) -->
+              <div class="story-block story-writing">
+                <div class="writing-head">
+                  <label id="story-prompt-label" for="story-note" class="writing-label"></label>
+                  <span class="optional-tag">Opcional · sugerido</span>
+                </div>
+                <textarea
+                  id="story-note"
+                  class="story-textarea"
+                  rows="3"
+                  maxlength="420"
+                  placeholder=""
+                ></textarea>
+                <div class="writing-meta">
+                  <span class="writing-tip">Tu aporte se guarda automáticamente al escribir o volver atrás.</span>
+                  <span id="story-char-count" class="char-count">0 / 420</span>
+                </div>
+              </div>
+
+              <!-- Navegación inferior -->
+              <div class="story-footer">
+                <button id="btn-story-back" class="btn btn-secondary" type="button">
+                  <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M15.5 10H4.5M4.5 10L9.25 5.25M4.5 10L9.25 14.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span id="btn-story-back-label">Volver atrás</span>
+                </button>
+
+                <button id="btn-story-next" class="btn btn-primary" type="button" disabled>
+                  <span id="btn-story-next-label">Siguiente escena</span>
+                  <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M4.5 10H15.5M15.5 10L10.75 5.25M15.5 10L10.75 14.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+              <p id="story-next-hint" class="story-next-hint">
+                Elegí una opción habilitada para continuar.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANTALLA 5: TU BORRADOR DE REESCRITURA -->
+      <section id="screen-summary" class="screen" aria-labelledby="summary-title" hidden>
+        <div class="summary-card">
+          <div class="summary-header">
+            <div class="summary-header-top">
+              <div>
+                <p id="summary-route-eyebrow" class="eyebrow">Borrador final · Ruta A</p>
+                <h2 id="summary-title" class="section-title">Tu borrador de reescritura</h2>
+              </div>
+              <button id="btn-summary-back" class="btn-link" type="button">
+                ← Volver a la Escena 3
+              </button>
+            </div>
+            <p class="summary-subtitle">
+              Ensamblamos tus decisiones y tus textos libres en un relato coherente. Podés editar el título y pulir los párrafos directamente antes de copiarlo o descargarlo.
+            </p>
+          </div>
+
+          <div class="draft-editor">
+            <div class="draft-field">
+              <label for="draft-title-input" class="draft-label">Título de tu versión</label>
+              <input
+                id="draft-title-input"
+                class="draft-title-input"
+                type="text"
+                maxlength="120"
+                autocomplete="off"
+              >
+            </div>
+
+            <div class="draft-field">
+              <div class="draft-body-head">
+                <label for="draft-body-textarea" class="draft-label">Relato ensamblado (editable)</label>
+                <button id="btn-reassemble-draft" class="btn-link btn-link--sm" type="button">
+                  Restaurar desde las escenas
+                </button>
+              </div>
+              <textarea
+                id="draft-body-textarea"
+                class="draft-textarea"
+                rows="11"
+                aria-describedby="draft-editor-meta"
+              ></textarea>
+              <div id="draft-editor-meta" class="draft-editor-meta">
+                <span>Podés corregir palabras, sumar diálogos o ajustar el final libremente.</span>
+                <span id="draft-word-count" class="char-count">0 palabras</span>
+              </div>
+            </div>
+          </div>
+
+          <p id="summary-copy-feedback" class="copy-feedback" role="status" aria-live="polite" hidden></p>
+
+          <div class="summary-actions" role="group" aria-label="Acciones del borrador">
+            <button id="btn-copy-draft" class="btn btn-primary" type="button">
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <rect x="7" y="7" width="9.5" height="10" rx="2" stroke="currentColor" stroke-width="1.8" />
+                <path d="M13 7V4.8C13 3.8 12.2 3 11.2 3H5.2C4.2 3 3.4 3.8 3.4 4.8V11.8C3.4 12.8 4.2 13.6 5.2 13.6H7" stroke="currentColor" stroke-width="1.8" />
+              </svg>
+              <span>Copiar texto</span>
+            </button>
+
+            <button id="btn-download-draft" class="btn btn-forest-inline" type="button">
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 3.5V12.5M10 12.5L6.5 9M10 12.5L13.5 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M4 15.5H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              <span>Descargar borrador (.txt)</span>
+            </button>
+
+            <button id="btn-summary-routes" class="btn btn-secondary" type="button">
+              <span>Probar otra ruta</span>
+            </button>
+          </div>
+
+          <!-- Caja de preguntas para debatir en el aula -->
+          <aside class="debate-box" aria-labelledby="debate-box-title">
+            <div class="debate-box-head">
+              <svg class="debate-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 6.5C5 5.4 5.9 4.5 7 4.5H17C18.1 4.5 19 5.4 19 6.5V13.5C19 14.6 18.1 15.5 17 15.5H10.5L6.5 19V15.5H7C5.9 15.5 5 14.6 5 13.5V6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                <path d="M9 9.5H15M9 12.2H13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              <h3 id="debate-box-title" class="debate-title">Preguntas para debatir en el aula</h3>
+            </div>
+            <ol id="debate-questions-list" class="debate-list"></ol>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- PANEL LATERAL / MODAL: MODO DOCENTE -->
+  <div
+    id="teacher-modal"
+    class="teacher-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="teacher-modal-title"
+    hidden
+  >
+    <div id="teacher-backdrop" class="teacher-backdrop" aria-hidden="true"></div>
+    <aside class="teacher-drawer">
+      <div class="teacher-drawer-head">
+        <div>
+          <p class="eyebrow">Soporte para clase y defensa oral</p>
+          <h2 id="teacher-modal-title" class="teacher-title">Modo Docente</h2>
+        </div>
+        <button id="btn-close-teacher" class="btn-close-icon" type="button" aria-label="Cerrar panel Modo Docente">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="teacher-drawer-body">
+        <section class="teacher-context-box" aria-live="polite">
+          <p id="teacher-current-label" class="teacher-context-label">Pantalla actual</p>
+          <p id="teacher-current-focus" class="teacher-context-text"></p>
+        </section>
+
+        <section class="teacher-section">
+          <h3 class="teacher-section-title">Sentido pedagógico general</h3>
+          <p id="teacher-general-objective" class="teacher-copy"></p>
+        </section>
+
+        <section class="teacher-section">
+          <h3 class="teacher-section-title">Fundamentación filosófica</h3>
+          <div id="teacher-frameworks" class="teacher-frameworks"></div>
+        </section>
+      </div>
+
+      <div class="teacher-drawer-footer">
+        <button id="btn-close-teacher-footer" class="btn btn-secondary" type="button">
+          Volver al recorrido
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="historias.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
